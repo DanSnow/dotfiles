@@ -5,7 +5,6 @@ assume_yes = true
 
 # Disable specific steps - same options as the command line flag
 disable = [
-  "vim",
   "pnpm",
   "chezmoi",
   "certbot",
@@ -26,6 +25,7 @@ disable = [
   "skills",
   "microsoft_office",
   "pip3",
+  "helix",
 ]
 
 # Ignore failures for these steps
@@ -33,9 +33,6 @@ disable = [
 
 # Run specific steps - same options as the command line flag
 #only = ["system", "emacs"]
-
-# Do not ask to retry failed steps (default: false)
-no_retry = true
 
 # Run inside tmux
 #run_in_tmux = true

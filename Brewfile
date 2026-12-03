@@ -4,7 +4,7 @@ tap "buo/cask-upgrade", trusted: true
 tap "centrifugal/centrifugo", trusted: true
 tap "devwhodevs/tap", trusted: true
 tap "geo-fer/deja", "https://github.com/geo-fer/homebrew-deja.git"
-tap "gromgit/brewtils"
+tap "gromgit/brewtils", trusted: {formulae: ["taproom"]}
 tap "hettysoft/tap", trusted: true
 tap "iagooar/qqqa", trusted: true
 tap "jakehilborn/jakehilborn", trusted: true
@@ -120,7 +120,6 @@ brew "gallery-dl"
 brew "git-xet"
 brew "gnupg"
 brew "graphviz"
-brew "gromgit/brewtils/taproom", trusted: true
 brew "hadolint"
 brew "helix"
 brew "hexyl"
@@ -175,6 +174,7 @@ brew "step"
 brew "svt-av1"
 brew "syft"
 brew "tabiew"
+brew "taproom"
 brew "telnet"
 brew "tokei"
 brew "tree-sitter-cli"

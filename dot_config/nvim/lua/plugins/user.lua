@@ -23,6 +23,17 @@ return {
     },
   },
   {
+    "AstroNvim/astrocore",
+    ---@type AstroCoreOpts
+    opts = {
+      mappings = {
+        n = {
+          ["<Leader>fz"] = { function() require("snacks").picker.zoxide() end, desc = "Find directories (zoxide)" },
+        },
+      },
+    },
+  },
+  {
     "OXY2DEV/markview.nvim",
     lazy = false, -- Recommended
     -- ft = "markdown" -- If you decide to lazy-load anyway

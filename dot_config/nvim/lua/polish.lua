@@ -27,13 +27,11 @@ vim.filetype.add {
 vim.api.nvim_create_autocmd("User", {
   pattern = "TSUpdate",
   callback = function()
-    require("nvim-treesitter.parsers").zimbu = {
+    require("nvim-treesitter.parsers").caddyfile = {
       install_info = {
-        url = "https://github.com/caddyserver/tree-sitter-caddyfile.git", -- local path or git repo
-        files = { "src/parser.c", "src/scanner.c" }, -- note that some parsers also require src/scanner.c or src/scanner.cc
+        url = "https://github.com/caddyserver/tree-sitter-caddyfile.git",
         branch = "master",
-        generate_requires_npm = false,
-        requires_generate_from_grammar = false,
+        queries = "queries", -- also install the highlight queries shipped in the repo
       },
     }
   end,
