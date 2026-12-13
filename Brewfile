@@ -15,6 +15,7 @@ tap "ksdme/tap"
 tap "macos-fuse-t/cask", trusted: true
 tap "manaflow-ai/cmux", trusted: true
 tap "michel-kraemer/zsh-patina", trusted: {formulae: ["zsh-patina"]}
+tap "ms-jpq/sad"
 tap "muxy-app/tap", trusted: true
 tap "nikitabobko/tap", trusted: true
 tap "open-pencil/tap", trusted: true
@@ -42,6 +43,7 @@ brew "fd"
 brew "fnox"
 brew "fzf"
 brew "gh"
+brew "git-delta"
 brew "git-extras"
 brew "git-lfs"
 brew "jnv"
@@ -117,6 +119,7 @@ brew "exiftool"
 brew "flatbuffers"
 brew "fx"
 brew "gallery-dl"
+brew "geo-fer/deja/deja", trusted: true
 brew "git-xet"
 brew "gnupg"
 brew "graphviz"
@@ -147,6 +150,7 @@ brew "mold"
 brew "mole"
 brew "moon"
 brew "mosh"
+brew "ms-jpq/sad/sad", trusted: true
 brew "nss"
 brew "opentofu"
 brew "oven-sh/bun/bun", trusted: true

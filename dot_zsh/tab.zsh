@@ -10,7 +10,6 @@ user-complete () {
   fi
 }
 zle -N user-complete
-bindkey "\t" user-complete
 
 function expand-dots() {
     local MATCH
@@ -33,6 +32,13 @@ function expand-dots-then-accept-line() {
 zle -N expand-dots
 zle -N expand-dots-then-expand-or-complete
 zle -N expand-dots-then-accept-line
-bindkey '^I' expand-dots-then-expand-or-complete
-bindkey '^R' mcfly-history-widget
+# Bind Tab only after fzf-tab has enabled (it is deferred). fzf-tab records whatever
+# ^I is bound to as its fallback widget; binding ours first makes fzf-tab-complete
+# call back into us forever ("maximum nested function level reached").
+if (( $+functions[zsh-defer] )); then
+    zsh-defer bindkey '^I' expand-dots-then-expand-or-complete
+else
+    bindkey '^I' expand-dots-then-expand-or-complete
+fi
+# bindkey '^R' mcfly-history-widget
 # bindkey '^M' expand-dots-then-accept-line

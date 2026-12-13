@@ -53,7 +53,7 @@ apply = ["zcompile-defer"]
 
 [plugins.deja]
 github = "Giammarco-Ferranti/deja"
-# apply = ["zcompile-defer"]
+apply = ["zcompile-defer"]
 
 [plugins.deja.hooks]
 pre = """
