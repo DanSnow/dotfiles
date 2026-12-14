@@ -53,11 +53,12 @@ apply = ["zcompile-defer"]
 
 [plugins.deja]
 github = "Giammarco-Ferranti/deja"
-apply = ["zcompile-defer"]
+# apply = ["zcompile-defer"]
 
 [plugins.deja.hooks]
 pre = """
 export DEJA_CYCLE_KEY='^J'
+export DEJA_CYCLE_FUZZY_KEY=''
 """
 
 

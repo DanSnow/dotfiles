@@ -42,3 +42,25 @@ else
 fi
 # bindkey '^R' mcfly-history-widget
 # bindkey '^M' expand-dots-then-accept-line
+
+
+deja-fzf-pick() {
+  local candidates selection
+  candidates=$(
+    deja query --buffer "$BUFFER" --dir "$PWD" \
+               --prev "${history[$((HISTCMD-1))]}" --json 2>/dev/null |
+      jq -r '[.suggestion, (.alternatives // [])[]]
+             | map(select(. != null and . != ""))
+             | reduce .[] as $x ([]; if index([$x]) then . else . + [$x] end)
+             | .[]' 2>/dev/null
+  )
+  if [[ -n $candidates ]]; then
+    selection=$(print -r -- "$candidates" |
+      fzf --height=40% --reverse --no-sort --prompt='deja> ' --bind=tab:accept)
+    [[ -n $selection ]] && { BUFFER=$selection; CURSOR=$#BUFFER; }
+  fi
+  zle reset-prompt
+}
+zle -N deja-fzf-pick
+bindkey '^[[1;2C' deja-fzf-pick
+
